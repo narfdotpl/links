@@ -1,0 +1,126 @@
+- type:   note
+  text:   |
+          *To say that there are many "difficult" things happenning in the world in the 2020s would be a deranged understatement. This post is about the tiny facet experienced by the priviliged subset of the laptop class.*
+          
+          Over the last three years I've been going through different stages of negativity towards the so-called "artificial intelligence" companies and large language models (LLMs). As a software creator, I am bothered particularly by LLM use in software development, their takeover of multiple aspects of office life, and the consequences it has for people. The situation _is_ surreal. Nevertheless, I think I'm reaching acceptance. (Mainly because I'm tired of being angry and tired. Not to mention that I'd prefer to keep receiving software-engineer-level paychecks.)
+
+          I won't try to unpack years of feelings here.
+
+          Stochastic metaprogramming changes tradeoffs. Opens possibilities. Makes a caricature of things I loved.
+
+          I started using these tools privately and have built things that are [useful to me](https://github.com/narfdotpl/zmk-config/pull/1), that I would not have prioritized working on if my only option was to spend the time building them by hand. As well as things that [semi-work](https://github.com/narfdotpl/dotfiles/pull/4), but without LLMs would not work at all.
+
+          "AI" is a psyop. Almost all links in this post are about it. Take care.
+
+          ---
+
+- title:  90%
+  link:   https://lucumr.pocoo.org/2025/9/29/90-percent/
+  tags:   [ai]
+  desc:   |
+          by Armin Ronacher, the famous Python developer, who now works on the Pi LLM harness
+
+- title:  Thoughts on slowing the fuck down
+  link:   https://mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down/
+  tags:   [ai]
+  desc:   |
+          by Mario Zechner, the author of libGDX and the Pi LLM harness
+
+- title:  Programming Isn’t Special
+  link:   https://blog.glyph.im/2026/10/programming-isnt-special.html
+  tags:   [ai]
+  desc:   |
+          > Artists understand that AI is bad for art.
+          > Why don’t programmers understand that we are artists?
+
+- title:  "Feeling off computing: I can't see the ideas"
+  link:   https://www.patreon.com/feelingofcomputing/posts/i-cant-see-ideas-173310805
+  tags:   [ai, foc, podcast]
+
+- title:  Criticism
+  link:   https://ivy.boo/criticism/
+  tags:   [ai]
+  desc:   |
+          > I’m not sure what it means to “express my intent”, but
+          > that’s something programmers say all the time. I think my
+          > intent is to be surprised because I made something
+          > beautiful, so it’s no surprise that this itch isn’t
+          > scratched by datalog, tailwind, racket, pytorch, html, tcl,
+          > svelte, guix, grails, typescript, or emacs. None of these
+          > tools strive to surprise you with your own humanity.
+
+- title:  "Fireship: Did the AI bubble just pop?"
+  link:   https://www.youtube.com/watch?v=nEaJMdM1djM
+  tags:   [ai]
+
+- title:  LGTM
+  link:   https://www.youtube.com/watch?v=3TNpOD6bov8
+  tags:   [ai, music]
+
+- title:  The Truth About Jensen Huang
+  link:   https://www.youtube.com/watch?v=pGAd4EZQEZI
+  tags:   [ai]
+  desc:   |
+          by senator Bernie Sanders
+
+- title:  Making a Living (in the Age of AI)
+  link:   https://www.youtube.com/watch?v=7yeH1DqK984
+  tags:   [ai, work, talk]
+  desc:   |
+          talk by Stuart Halloway
+
+- title:  Handwritten code
+  link:   https://kayserifserif.place/posts/2026/handwritten-code/
+  tags:   [ai]
+  desc:   |
+          > But what a privilege it is to read your code.
+
+- title:  "RMR: Vibecoding in Plato's Cave"
+  link:   https://youtube.com/watch?v=4NExTWq_wvk
+  tags:   [red-means-recording, ai]
+  desc:   |
+          AI, Music Tech, and Star Trek
+
+- title:  25 Saint Johns Place
+  link:   https://roberthodgin.com/project/25-saint-johns-place
+  tags:   [ai, robert-hodgin, procedural]
+  desc:   |
+          > This project was in active development for many years. It continues to be a source of inspiration for me, but I don't think I will go back into the guts of it to extend the realism or functionality. Sadly, generative AI has taken some of the wind out of my sails. [...] I also can't claim I would have started this project if I had known where generative AI was headed. When I began in 2020, it felt like a great way to learn Houdini and a great way to get out of a creative rut. I stand by that. But would I spend years hand-building something like this today? No.
+
+- title:  Don't Take the Black Pill
+  link:   https://www.youtube.com/watch?v=zLZwpH5lCD4
+  tags:   [ai, talk]
+  desc:   |
+          talk by Andrew Kelley, the creator of Zig
+
+- title:  Cloud Rats and Software Roaches
+  link:   https://idlewords.com/2026/10/cloud_rats_and_software_roaches.htm
+  tags:   [ai, maciej-ceglowski]
+  desc:   |
+          > “If everybody spends time contemplating the infinite instead of cleaning the gutters, many of us will die of cholera.” Unless AI hurries up and kills us soon, someone needs to think about how to keep the internet livable in a world where writing code and finding vulnerabilities have become simple tasks that anyone can automate.
+
+- title:  The Last Human Release of SQLite
+  link:   https://hackernoon.com/the-last-human-release-of-sqlite
+  tags:   [ai]
+  desc:   |
+          > Supervision is not optional. "We tried letting them run open-loop; that did not work out well," he says. Left alone, agents produce what someone on X that morning had called "a ball of mud." "That may have been a euphemism," Hipp adds. "Tightly supervised, they're very, very helpful."
+
+- title:  "Lex Fridman 503: AI Crisis in Math"
+  link:   https://lexfridman.com/math-ai-crisis
+  tags:   [ai, lex-fridman, podcast, interview]
+  desc:   |
+          interview with mathematicians Ankur Moitra, Steven Brunton, and Alex Kontorovich
+
+- title:  "Developing Perspective #232: Audacious Development"
+  link:   https://developingperspective.com/2026/11/19/232/
+  tags:   [ai, ios, podcast, david-smith]
+  desc:   |
+          > For a long time I’d have characterized myself as an ambitious developer, but with the range of tools now at my disposal, I find that I’m able to be an audacious developer.
+
+- title:  "It’s OK to Want to Have a Good Time"
+  link:   https://berlin.social/@jack/116589857799402346
+  tags:   [work]
+  desc:   |
+          > So, productivity seems to be a sensible thing to think about, creates mutually aligned benefits for customers-developers-employers, and is all pervasive. What is there to complain about?
+          >
+          > The short answer is that we don’t think many people actually [behave like they] believe in it. What they actually want to do is to make decisions based on aesthetics, ethics and taste. They want to have a good time programming. It’s just they’re embarrassed to say so, and so they dress up their preferences in the garments of productivity in order to seem serious. Let’s stop doing that.
