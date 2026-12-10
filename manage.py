@@ -4,12 +4,14 @@
 from contextlib import contextmanager
 from os.path import dirname, join, realpath
 from os import system
+from shlex import join as shjoin
 from sys import argv
 
 
 CURR_DIR = dirname(realpath(__file__))
 APP_DIR = join(CURR_DIR, 'app')
 LOGS_DIR = join(CURR_DIR, 'logs')
+PYTHONPATH_PREFIX = 'PYTHONPATH="${PYTHONPATH}:$(pwd)" '
 
 TASKS = {}
 
@@ -22,7 +24,7 @@ def task(func):
 @contextmanager
 def lcd(path):
     def local(cmd):
-        system('cd "%s" && %s' % (path, cmd))
+        system(f'cd "{path}" && {cmd}')
 
     yield local
 
@@ -54,12 +56,11 @@ def deploy():
 def runserver():
     'run locally'
 
-    prefix = 'PYTHONPATH="${PYTHONPATH}:$(pwd)" '
-
     with lcd(CURR_DIR) as local:
-        local(prefix + 'python app/generator.py &')
+        local(PYTHONPATH_PREFIX + 'python app/generator.py &')
+        local('./manage.py watch &')
         local('f() { sleep 1.2; open http://localhost:8000; }; f &')
-        local(prefix + 'python app/server.py')
+        local(PYTHONPATH_PREFIX + 'python app/server.py')
 
 
 @task
@@ -89,6 +90,34 @@ def publish():
 def visit():
     'visit links.narf.pl'
     system('open https://links.narf.pl/')
+
+
+@task
+def watch():
+    'on source changes, rebuild HTML and reload Safari'
+
+    reload_safari = shjoin([
+        'osascript', '-e',
+        'tell application "Safari" to do JavaScript '
+        '"window.location.reload()" in front document',
+    ])
+    # `wait` keeps the command alive until the build finishes
+    on_change = f'{PYTHONPATH_PREFIX}python app/generator.py & sleep 1; {reload_safari}; wait'
+
+    watchexec = shjoin([
+        'watchexec',
+        '--postpone',  # runserver does the initial build
+        '--on-busy-update=queue',
+        '--watch=app',
+        '--watch=posts',
+        '--ignore=app/build/**',
+        '--ignore=app/static/**',
+        '--',
+        on_change,
+    ])
+
+    with lcd(CURR_DIR) as local:
+        local(watchexec)
 
 
 if __name__ == '__main__':
