@@ -12,14 +12,14 @@
 
 - title:  Meander
   link:   http://roberthodgin.com/project/meander
-  tags:   [procedural]
+  tags:   [robert-hodgin, procedural]
   desc:   |
           procedural system for generating historical maps
           of rivers that never existed
 
 - title:  Embroidery
   link:   http://roberthodgin.com/project/embroidery
-  tags:   [procedural]
+  tags:   [robert-hodgin, procedural]
   desc:   |
           procedural system for creating needlework patterns
           from 3D geometry
