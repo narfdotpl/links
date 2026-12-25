@@ -2,8 +2,7 @@
 # encoding: utf-8
 
 from collections import defaultdict
-from os import listdir, mkdir, symlink
-from os.path import dirname, exists, join, realpath
+from pathlib import Path
 from shutil import rmtree
 
 from bs4 import BeautifulSoup
@@ -16,11 +15,11 @@ from app.common import open
 
 
 # set paths
-CURR_DIR = dirname(realpath(__file__))
-STATIC_DIR = join(CURR_DIR, 'static')
-BUILD_DIR = join(CURR_DIR, 'build')
-POSTS_DIR = join(CURR_DIR, '..', 'posts')
-TAGS_DIR = join(BUILD_DIR, 'tags')
+CURR_DIR = Path(__file__).resolve().parent
+STATIC_DIR = CURR_DIR / 'static'
+BUILD_DIR = CURR_DIR / 'build'
+POSTS_DIR = CURR_DIR.parent / 'posts'
+TAGS_DIR = BUILD_DIR / 'tags'
 
 env = Environment(loader=PackageLoader("app"))
 wrapper_template = env.get_template('wrapper.html')
@@ -63,7 +62,7 @@ class Post(object):
         self.prev = '/%s' % prev if prev else None
         self.next = '/%s' % next if next else None
         self.url = '/%s' % date
-        self.path = join(BUILD_DIR, '%s.html' % date)
+        self.path = BUILD_DIR / f'{date}.html'
 
         self.items = []
         for dct in yaml.load(open(src), yaml.Loader):
@@ -79,20 +78,20 @@ class Tag(object):
         self.name = name
         self.post = post
         self.url = post.url if post else '/tags/%s' % name
-        self.path = join(TAGS_DIR, '%s.html' % name)
+        self.path = TAGS_DIR / f'{name}.html'
 
 
 def get_posts():
     ext = '.yaml'
     names = [ext]
-    names.extend(sorted([x for x in listdir(POSTS_DIR) if
-                         x.endswith('yaml') and not x.startswith('.')],
+    names.extend(sorted([p.name for p in POSTS_DIR.iterdir() if
+                         p.name.endswith('yaml') and not p.name.startswith('.')],
                         reverse=True))
     names.append(ext)
 
     for i in range(1, len(names) - 1):
         next, date, prev = [names[i + j][:-len(ext)] for j in [-1, 0, 1]]
-        yield Post(date, prev, next, join(POSTS_DIR, names[i]))
+        yield Post(date, prev, next, POSTS_DIR / names[i])
 
 
 def improve_typography(text):
@@ -122,12 +121,12 @@ def render_and_write_html(filename, output_filename=None, **kw):
     html = strip_whitespace_from_links(html)
     html = wrapper_template.render(inner=html)
 
-    with open(join(BUILD_DIR, output_filename or filename), 'w') as f:
+    with open(BUILD_DIR / (output_filename or filename), 'w') as f:
         f.write(html)
 
 
 def render_and_write(filename, **kw):
-    with open(join(BUILD_DIR, filename), 'w') as f:
+    with open(BUILD_DIR / filename, 'w') as f:
         f.write(env.get_template(filename).render(kw))
 
 
@@ -147,13 +146,13 @@ def mix(x, x_min, x_max, new_min, new_max):
 
 def _main():
     # start with clear build dir
-    if exists(BUILD_DIR):
+    if BUILD_DIR.exists():
         rmtree(BUILD_DIR)
-    mkdir(BUILD_DIR)
-    mkdir(TAGS_DIR)
+    BUILD_DIR.mkdir()
+    TAGS_DIR.mkdir()
 
     # symlink static files
-    symlink(STATIC_DIR, join(BUILD_DIR, 'static'))
+    (BUILD_DIR / 'static').symlink_to(STATIC_DIR)
 
     # prepare to count tag occurances
     links_by_tag_name = defaultdict(list)

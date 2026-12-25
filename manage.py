@@ -2,15 +2,14 @@
 # encoding: utf-8
 
 from contextlib import contextmanager
-from glob import glob
-from os.path import dirname, join, realpath
 from os import system
+from pathlib import Path
 from shlex import join as shjoin
 from sys import argv, exit
 
 
-CURR_DIR = dirname(realpath(__file__))
-APP_DIR = join(CURR_DIR, 'app')
+CURR_DIR = Path(__file__).resolve().parent
+APP_DIR = CURR_DIR / 'app'
 PYTHONPATH_PREFIX = 'PYTHONPATH="${PYTHONPATH}:$(pwd)" '
 
 TASKS = {}
@@ -109,8 +108,8 @@ def watch():
         '"window.location.reload()" in front document',
     ])
     # filenames are dates, so the last one is the newest
-    latest_post = max(glob('*.yaml', root_dir=join(CURR_DIR, 'posts')))
-    latest_html = 'app/build/' + latest_post.replace('.yaml', '.html')
+    latest_post = max((CURR_DIR / 'posts').glob('*.yaml'))
+    latest_html = f'app/build/{latest_post.stem}.html'
 
     reload_on_change = shjoin([
         'watchexec',
