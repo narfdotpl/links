@@ -95,6 +95,8 @@ def get_posts():
 
 
 def improve_typography(text):
+    # smartypants 2.0.2 turns a paragraph's leading `"[` into a closing quote
+    text = text.replace('<p>"[', '<p>&#8220;[')
     text = typogrify.filters.widont(text)
     text = typogrify.filters.smartypants(text)
     text = text.replace('OS X', 'OS&nbsp;X')
