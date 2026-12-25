@@ -2,6 +2,7 @@
 # encoding: utf-8
 
 from contextlib import contextmanager
+from glob import glob
 from os.path import dirname, join, realpath
 from os import system
 from shlex import join as shjoin
@@ -87,17 +88,9 @@ def visit():
 
 @task
 def watch():
-    'on source changes, rebuild HTML and reload Safari'
+    'on source changes, rebuild HTML; on HTML changes, reload Safari'
 
-    reload_safari = shjoin([
-        'osascript', '-e',
-        'tell application "Safari" to do JavaScript '
-        '"window.location.reload()" in front document',
-    ])
-    # `wait` keeps the command alive until the build finishes
-    on_change = f'{PYTHONPATH_PREFIX}uv run app/generator.py & sleep 1; {reload_safari}; wait'
-
-    watchexec = shjoin([
+    build_on_change = shjoin([
         'watchexec',
         '--postpone',  # runserver does the initial build
         '--on-busy-update=queue',
@@ -105,12 +98,33 @@ def watch():
         '--watch=posts',
         '--ignore=app/build/**',
         '--ignore=app/static/**',
+        '--ignore=**/__pycache__/**',
         '--',
-        on_change,
+        f'{PYTHONPATH_PREFIX}uv run app/generator.py',
+    ])
+
+    reload_safari = shjoin([
+        'osascript', '-e',
+        'tell application "Safari" to do JavaScript '
+        '"window.location.reload()" in front document',
+    ])
+    # filenames are dates, so the last one is the newest
+    latest_post = max(glob('*.yaml', root_dir=join(CURR_DIR, 'posts')))
+    latest_html = 'app/build/' + latest_post.replace('.yaml', '.html')
+
+    reload_on_change = shjoin([
+        'watchexec',
+        '--postpone',
+        f'--watch={latest_html}',
+        # skip deletions: drop events for files that don't exist
+        '--filter-prog=any(.tags[] | select(.kind == "path"); '
+        '.absolute | file_meta != null)',
+        '--',
+        reload_safari,
     ])
 
     with lcd(CURR_DIR) as local:
-        local(watchexec)
+        local(f'{build_on_change} & {reload_on_change}')
 
 
 if __name__ == '__main__':
