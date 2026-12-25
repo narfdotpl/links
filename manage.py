@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env -S uv run --script
 # encoding: utf-8
 
 from contextlib import contextmanager
@@ -56,10 +56,10 @@ def runserver():
     'run locally'
 
     with lcd(CURR_DIR) as local:
-        local(PYTHONPATH_PREFIX + 'python app/generator.py &')
+        local(PYTHONPATH_PREFIX + 'uv run app/generator.py &')
         local('./manage.py watch &')
         local('f() { sleep 1.2; open http://localhost:8000; }; f &')
-        local(PYTHONPATH_PREFIX + 'python app/server.py')
+        local(PYTHONPATH_PREFIX + 'uv run app/server.py')
 
 
 @task
@@ -95,7 +95,7 @@ def watch():
         '"window.location.reload()" in front document',
     ])
     # `wait` keeps the command alive until the build finishes
-    on_change = f'{PYTHONPATH_PREFIX}python app/generator.py & sleep 1; {reload_safari}; wait'
+    on_change = f'{PYTHONPATH_PREFIX}uv run app/generator.py & sleep 1; {reload_safari}; wait'
 
     watchexec = shjoin([
         'watchexec',

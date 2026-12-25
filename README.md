@@ -10,11 +10,7 @@ links
 ## Running locally
 
 ```
-brew install pyenv-virtualenv render
-pyenv virtualenv links
-pyenv activate links
-pip install -r requirements-local.txt
-
+brew install uv render
 ./manage.py runserver
 ```
 

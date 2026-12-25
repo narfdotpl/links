@@ -7,11 +7,11 @@ services:
     runtime: static
     branch: master
     autoDeployTrigger: commit
-    buildCommand: pip install -r requirements.txt && PYTHONPATH=.:$PYTHONPATH python app/generator.py
+    buildCommand: pip install uv && PYTHONPATH=.:$PYTHONPATH uv run --locked --no-dev app/generator.py
     staticPublishPath: app/build
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.2
+        value: 3.15.3
     domains:
       - links.narf.pl
     renderSubdomainPolicy: enabled
