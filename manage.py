@@ -10,7 +10,6 @@ from sys import argv
 
 CURR_DIR = dirname(realpath(__file__))
 APP_DIR = join(CURR_DIR, 'app')
-LOGS_DIR = join(CURR_DIR, 'logs')
 PYTHONPATH_PREFIX = 'PYTHONPATH="${PYTHONPATH}:$(pwd)" '
 
 TASKS = {}
@@ -46,7 +45,6 @@ def build_static():
 def deploy():
     'update production with latest changes'
 
-    logs_fetch()
     system('git push --force origin HEAD:master')
     visit()
     system('open https://dashboard.render.com')
@@ -61,21 +59,6 @@ def runserver():
         local('./manage.py watch &')
         local('f() { sleep 1.2; open http://localhost:8000; }; f &')
         local(PYTHONPATH_PREFIX + 'python app/server.py')
-
-
-@task
-def logs_fetch():
-    # TODO: get logs from Render
-    pass
-    # logs start at the last deployment
-    # with lcd(LOGS_DIR) as local:
-    #     local("ssh dokku -t 'docker logs $(cat /home/dokku/links/CONTAINER.web.1)' | gzip > $(date +%Y-%m-%d_%H%M).txt.gz")
-
-
-@task
-def logs_show():
-    with lcd(LOGS_DIR) as local:
-        local("gunzip -c $(ls *.txt.gz) | ag -v 'GET /static' | goaccess -o html > index.html && open index.html")
 
 
 @task
