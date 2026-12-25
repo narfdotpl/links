@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from os.path import dirname, join, realpath
 from os import system
 from shlex import join as shjoin
-from sys import argv
+from sys import argv, exit
 
 
 CURR_DIR = dirname(realpath(__file__))
@@ -23,7 +23,7 @@ def task(func):
 @contextmanager
 def lcd(path):
     def local(cmd):
-        system(f'cd "{path}" && {cmd}')
+        return system(f'cd "{path}" && {cmd}')
 
     yield local
 
@@ -45,6 +45,7 @@ def build_static():
 def deploy():
     'update production with latest changes'
 
+    validate_blueprint()
     system('git push --force origin HEAD:master')
     visit()
     system('open https://dashboard.render.com')
@@ -67,6 +68,15 @@ def publish():
 
     deploy()
     system('git push')
+
+
+@task
+def validate_blueprint():
+    'check render.yaml, exit on failure'
+
+    with lcd(CURR_DIR) as local:
+        if local('render blueprints validate render.yaml -o text') != 0:
+            exit('render.yaml validation failed')
 
 
 @task

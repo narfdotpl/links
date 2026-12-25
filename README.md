@@ -10,7 +10,7 @@ links
 ## Running locally
 
 ```
-brew install pyenv-virtualenv
+brew install pyenv-virtualenv render
 pyenv virtualenv links
 pyenv activate links
 pip install -r requirements-local.txt
@@ -21,20 +21,4 @@ pip install -r requirements-local.txt
 
 ## Running on [Render](https://render.com)
 
-this is a static site
-
-#### build command
-
-    pip install -r requirements.txt && PYTHONPATH=.:$PYTHONPATH python app/generator.py
-
-#### publish directory
-
-    app/build
-
-#### Python version
-
-specified using `PYTHON_VERSION` environment variable
-
-#### redirects
-
-- `/feed` -> `/feed.xml`
+this is a static site, configured in [`render.yaml`](render.yaml)

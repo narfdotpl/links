@@ -1,0 +1,21 @@
+# Render Blueprint for https://links.narf.pl/
+# Spec: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: links-static
+    runtime: static
+    branch: master
+    autoDeployTrigger: commit
+    buildCommand: pip install -r requirements.txt && PYTHONPATH=.:$PYTHONPATH python app/generator.py
+    staticPublishPath: app/build
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+    domains:
+      - links.narf.pl
+    renderSubdomainPolicy: enabled
+    routes:
+      - type: redirect
+        source: /feed
+        destination: /feed.xml
