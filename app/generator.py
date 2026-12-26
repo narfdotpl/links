@@ -207,7 +207,7 @@ def _main():
     )
 
     # render 404 page
-    render_and_write('404.html')
+    render_and_write_html('404.html')
 
     # render feed
     render_and_write('feed.xml', dates=[p.date for p in posts])
